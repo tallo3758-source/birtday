@@ -1,0 +1,360 @@
+body {
+    background-color: #f2a7ef;
+    color: #000000;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    height: 100dvh;
+    gap: 20px;
+    overflow: hidden;
+    
+}
+
+#balloon{
+    position: absolute;
+    left: 50px;
+}
+#cake{
+    position: absolute;
+    right: 150px;
+}
+h1 {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 60px;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    margin-top: 10px;
+    font-family: 'URW Chancery L', cursive;
+}
+
+.letter{
+    position: absolute;
+    transform: translateY(-50%);
+    top: 50%;
+    margin-top: 2em;
+    background-color: #ffffff;
+    width: 10em;
+    height: 15em;
+    z-index: 1;
+    text-align: left;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+.letter.reveal{
+    animation: reveal 0.5s ease-out forwards;
+}
+.letter.pop {
+    animation: popLetter 0.5s ease-in-out;
+}
+#present.pop {
+    animation: popItem 0.5s ease-in-out;
+}
+#flowers.pop {
+    animation: popFlowers 0.5s ease-in-out;
+}
+.greeting{
+    margin-top: 0.75rem;
+    line-height: 1.3;
+    font-size: 12px;
+}
+.item-caption {
+    position: fixed;
+    top: calc(50% + 14em);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 600;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    margin: 0;
+    width: 80%;
+    max-width: 500px;
+}
+
+.item-caption.visible {
+    opacity: 1;
+}
+.gifts{
+    position: absolute;
+    background-color: #000000;
+    width: 10em;
+    height: 10em;
+    transform: translateY(0) scale(0.1);
+    opacity: 0;
+    z-index: 3;
+}
+#present{
+    right: 120px;
+    top: 20px;
+    position: absolute;
+    box-sizing: border-box;
+    z-index: 4;
+    filter: brightness(0)
+}
+#flowers{
+    position: absolute;
+    box-sizing: border-box;
+    z-index: 4;
+    left:90px;
+    top: 80px;
+    transform: rotate(90deg);
+}
+.gifts.clicked{
+    animation: jump 1.2s ease-out 1s both;
+}
+.box{
+    position: relative;
+    width: 18em;
+    height: 18em
+}
+.boxTape, .boxBody, .boxLid, .boxTapeCenter, .boxTapeLeft, .boxTapeRight,.boxBodyShadow{
+    position: absolute;
+}
+.boxTapeLeft, .boxTapeRight, .boxTapeCenter{
+    background-color: #cd1c1c;
+}
+.boxTape{
+    bottom: 11em;
+    left: 7.5em;
+    width: 3em;
+    height: 2em;
+    transform-origin: 50% 230%;
+}
+.box.is-animating .boxTape{
+    animation: bTape 0.75s ease-in-out;
+}
+.boxTapeCenter{
+    border-radius: 1em;
+    width: 100%;
+    height: 100%;
+}
+.boxTapeLeft, .boxTapeRight{
+    box-shadow: 0 0 0 0.7em #e71f1f inset;
+    top: 0.3em;
+    width: 4em;
+    height: 5em;
+    z-index: -1;
+}
+.boxTapeLeft::before, .boxTapeRight::before{
+    background-color: #e71f1f;
+    border-radius: inherit;
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 0;
+}
+.boxTapeLeft {
+    border-radius: 1.5em 0 3em 1em / 1.5em 0 3em 3.5em;
+    right: calc(100% - 0.75em);
+    transform: rotate(35deg);
+    transform-origin: 100% 15%;
+
+}
+.box.is-animating .boxTapeLeft{
+    animation: bLeft 0.75s ease-in-out;
+}
+.boxTapeLeft::before{
+    clip-path: polygon(0 42%, 100% 12%, 100% 100%, 0 100%);
+}
+.boxTapeRight{
+    border-radius: 0 1.5em 1em 3em/ 0 1.5em 3.5em 3em;
+    left: calc(100% - 0.75em);
+    transform: rotate(-35deg);
+    transform-origin: 0% 15%;
+}
+.box.is-animating .boxTapeRight{
+    animation: bRight 0.75s ease-in-out;
+}
+.boxTapeRight::before{
+    clip-path: polygon(0 12%, 100% 42%, 100% 100%, 0 100%);
+}
+.boxBody,.boxLid,.boxBodyhadow {
+    transform-origin: 50% 100%;
+}
+.boxBody{
+    background: linear-gradient(#cd1c1c,#cd1c1c) 50% 50%/3.3em 100% no-repeat, #dfd9d9;
+    border-radius: 1.5em;
+    bottom: 0.5em;
+    left: 3.3em;
+    overflow: hidden;
+    width: 11.4em;
+    height: 9em;
+}
+.box.is-animating .boxBody{
+    animation: boxBounce 0.75s ease-in-out;
+}
+.boxLid,.boxBodyShadow{
+    border-radius: 1em;
+    width: 13em;
+    height: 3.3em;
+}
+.boxLid{
+    background: linear-gradient(#e71f1f,#e71f1f) 50% 50%/3.3em 100% no-repeat, #efffee;
+    bottom: 8.7em;
+    left: 2.5em;
+}
+.box.is-animating .boxLid{
+    animation: boxBounce2 0.75s ease-in-out;
+}
+.box.clicked .boxLid{
+    animation: lidFall 1s linear forwards;
+    transform-origin: 50% 50%;
+}
+.box.clicked .boxTape {
+    animation: lidFall 1s linear forwards;
+    transform-origin: 50% 132.5%;
+}
+.boxBodyShadow{
+    background-color: #00000010;
+    top: -1.5em;
+    left: -1em;
+}
+.box.is-animating .boxBodyShadow{
+    animation: boxShadowBounce 0.75s ease-in-out;
+}
+@keyframes bTape {
+    from, 
+    0%{transform: translateY(0) rotate(0);}
+    25%{transform: translateY(75%) rotate(0);}
+    37.5%{transform: translateY(-37.5%) rotate(15deg);}
+    50%{transform: translateY(-150%) rotate(5deg);}
+    75%{transform: translateY(65%) rotate(-3deg);}
+    to{transform: translateY(0) rotate(0);}
+    
+}
+@keyframes bLeft {
+    from, 
+    0%{transform: rotate(35deg);}
+    25%{transform: rotate(45deg);}
+    50%{transform: rotate(30deg);}
+    75%{transform: rotate(45deg);}
+    to{transform: rotate(35deg);}
+    
+}
+@keyframes bRight {
+    from, 
+    0%{transform: rotate(-35deg);}
+    25%{transform: rotate(-45deg);}
+    50%{transform: rotate(-35deg);}
+    75%{transform: rotate(-45deg);}
+    to{transform: rotate(-35deg);}
+    
+}
+@keyframes boxBounce {
+    from, 
+    0%{transform: translateY(0) scale(1,1);}
+    25%{transform: translateY(4%) scale(1.12, 0.89);}
+    50%{transform: translateY(-11%) scale(0.92, 1.1);}
+    75%{transform: translateY(0) scale(1.05, 0.9);}
+    to{transform: translateY(0) scale(1,1);}
+    
+}
+@keyframes boxBounce2 {
+    from, 
+    0%{transform: translateY(0) scale(1, 1) rotate(0);}
+    25%{animation-timing-function: ease-in; transform: translateY(45%) scale(1.14, 0.95) rotate(0);}
+    37.5%{animation-timing-function: ease-out; transform: translateY(-22.5%) scale(1.05, 1.03) rotate(15deg);}
+    50%{animation-timing-function: ease-out; transform: translateY(-90%) scale(0.96, 1.1) rotate(5deg);}
+    75%{transform: translateY(30%) scale(1.12, 0.93) rotate(-3deg);}
+    to{transform: translateY(0) scale(1,1) rotate(0);}
+    
+}
+@keyframes boxShadowBounce {
+    from, 
+    0%{transform: translateY(0) scale(1, 1) rotate(0);}
+    25%{animation-timing-function: ease-in; transform: translateY(10%) scale(1.14, 0.95) rotate(0);}
+    37.5%{animation-timing-function: ease-out; transform: translateY(-10%) scale(1.05, 1.03) rotate(15deg);}
+    50%{animation-timing-function: ease-out; transform: translateY(-30%) scale(0.96, 1.1) rotate(5deg);}
+    75%{transform: translateY(10%) scale(1.12, 0.93) rotate(-3deg);}
+    to{transform: translateY(0) scale(1,1) rotate(0);}
+    
+}
+@keyframes lidFall {
+    0% {transform: translate(0, 0) rotate(0deg);}
+    15% {transform: translate(70px, -115px) rotate(45deg);}
+    30% {transform: translate(140px, -180px) rotate(95deg);}
+    45% {transform: translate(210px, -195px) rotate(140deg);}
+    60% {transform: translate(280px, -150px) rotate(168deg);}
+    75% {transform: translate(350px, -30px) rotate(180deg);}
+    88% {transform: translate(410px, 240px) rotate(180deg);}
+    100% {transform: translate(465px, 680px) rotate(180deg);}
+}
+
+@keyframes jump {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.2);
+        z-index: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    60% {
+        transform: translateY(-10em) scale(1.2);
+        z-index: 10;
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(-2em) scale(1.5);
+        z-index: 10;
+    }
+}
+@keyframes popLetter {
+    0%, 100% { transform: translateY(-50%) scale(1); }
+    50% { transform: translateY(-50%) scale(1.1); }
+}
+
+@keyframes popItem {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes popFlowers {
+    0%, 100% { transform: rotate(90deg) scale(1); }
+    50% { transform: rotate(90deg) scale(1.1); }
+}
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(80, 80, 80, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 20;
+}
+
+body.has-focus::after {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+
+.letter.focused,
+#present.focused,
+#flowers.focused {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    right: auto;
+    margin: 0;
+    z-index: 30;
+}
+
+.letter.focused,
+#present.focused {
+    transform: translate(-50%, -50%) scale(1.8);
+}
+
+#flowers.focused {
+    transform: translate(-50%, -50%) rotate(90deg) scale(1.8);
+}
